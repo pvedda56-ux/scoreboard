@@ -49,6 +49,28 @@ body {
 .shell:fullscreen { padding: 0; background: #000; display: grid; place-items: center; border-radius: 0; }
 .shell:fullscreen .stage { width: min(100vw, 177.78vh); }
 
+/* floating preview: the real board docks to the bottom-right while you scroll the console */
+.board-slot { position: relative; }
+.shell.docked {
+  position: fixed; z-index: 50; width: min(38vw, 400px); padding: 4px; border-radius: 8px; cursor: pointer;
+  right: max(16px, calc(env(safe-area-inset-right, 0px) + 12px));
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  box-shadow: 0 14px 40px rgba(0,0,0,.85), 0 0 0 1px #3a3d44;
+  animation: dockIn .25s ease-out;
+}
+body.has-dock { padding-bottom: calc(min(38vw, 400px) * .5625 + 48px); }
+@keyframes dockIn { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+.dock-x, .dock-live { display: none; position: absolute; z-index: 5; font-family: var(--f-ui); }
+.shell.docked .dock-x, .shell.docked .dock-live { display: block; }
+.dock-x { top: -10px; right: -10px; width: 30px; height: 30px; padding: 0; border-radius: 50%; font-size: 1.1rem; line-height: 1;
+  color: var(--ink); background: #24272c; border: 1px solid #4a4d55; }
+.dock-live { top: 10px; left: 12px; font-size: .75rem; font-weight: 700; letter-spacing: .16em; color: var(--ink-dim); pointer-events: none; }
+.dock-live::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--stop); margin-right: 6px; vertical-align: 1px; }
+.dock-pill {
+  position: fixed; z-index: 50; right: max(16px, calc(env(safe-area-inset-right, 0px) + 12px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.7);
+}
+
 /* ---------- SCORE BAR ---------- */
 .bug {
   position: absolute; left: 4cqw; right: 4cqw; top: 54%;
@@ -205,7 +227,10 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 </style>
 
 <div class="wrap">
+  <div class="board-slot" id="slot">
   <div class="shell" id="shell">
+    <button class="dock-x" id="dockHide" aria-label="Hide scoreboard preview">×</button>
+    <span class="dock-live">LIVE</span>
     <div class="stage" id="stage" aria-label="Scoreboard">
 
       <div class="banner" id="banner" aria-live="polite">
@@ -244,6 +269,8 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
       </div>
     </div>
   </div>
+  </div>
+  <button class="dock-pill" id="dockShow" hidden>Show scoreboard</button>
 
   <div class="console">
     <div class="console-head">
@@ -622,6 +649,32 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
     else if (k === "u") undo();
   });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && S.running) requestWake(); });
+
+  // ---- floating preview while the console is scrolled into view ----
+  const slot = $("slot"), shell = $("shell");
+  let offscreen = false, previewHidden = false;
+  function updateDock() {
+    const dock = offscreen && !previewHidden && !document.fullscreenElement;
+    if (dock && !shell.classList.contains("docked")) slot.style.height = slot.offsetHeight + "px";
+    shell.classList.toggle("docked", dock);
+    document.body.classList.toggle("has-dock", dock);
+    if (!dock) slot.style.height = "";
+    $("dockShow").hidden = !(offscreen && previewHidden);
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => {
+      offscreen = e.intersectionRatio < 0.35;
+      if (!offscreen) previewHidden = false;
+      updateDock();
+    }, { threshold: [0, 0.35, 1] }).observe(slot);
+  }
+  shell.addEventListener("click", e => {
+    if (!shell.classList.contains("docked")) return;
+    if (e.target.closest("#dockHide")) { previewHidden = true; updateDock(); return; }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  $("dockShow").onclick = () => { previewHidden = false; updateDock(); };
+  document.addEventListener("fullscreenchange", updateDock);
 
   render();
   requestAnimationFrame(tick);
