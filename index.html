@@ -117,7 +117,15 @@ body.has-dock { padding-bottom: calc(min(38vw, 400px) * .5625 + 48px); }
 .mid-top { position: relative; perspective: 30cqw; }
 .face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; font-weight: 800; font-size: 3.5cqw;
   backface-visibility: hidden; transition: transform .6s cubic-bezier(.6,0,.25,1), background .4s, color .4s; text-transform: uppercase; }
-.face.front { background: #2a2c31; color: #fff; }
+.face.front { background: #2a2c31; color: #fff; overflow: hidden; }
+/* down & distance change: new text slides up, a light sweep crosses the strip */
+.dd-txt { display: inline-block; }
+.face.front.dd-anim .dd-txt { animation: ddIn .5s cubic-bezier(.2,.9,.3,1.25); }
+.face.front::after { content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-110%);
+  background: linear-gradient(100deg, transparent 25%, rgba(255,255,255,.5) 50%, transparent 75%); }
+.face.front.dd-anim::after { animation: ddSweep .65s ease-out .08s; }
+@keyframes ddIn { 0% { transform: translateY(115%); opacity: 0; } 60% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes ddSweep { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
 .face.back { background: linear-gradient(180deg, #fbe957, var(--flag) 55%, #dcc30c); color: var(--flag-ink); transform: rotateX(180deg); }
 .mid-top.flag .front { transform: rotateX(-180deg); }
 .mid-top.flag .back { transform: rotateX(0); }
@@ -207,6 +215,11 @@ button:hover { border-color: #565a62; }
 button:active { transform: translateY(1px); }
 button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--flag); outline-offset: 2px; }
 .b-big { font-size: 1.2rem; padding: 12px 8px; }
+.b-set { min-width: 5em; color: var(--ink-dim); }
+.b-set.pending { color: #111; background: linear-gradient(#ffc95a, #ffb52e); border-color: #ffb52e; animation: setPulse 1.1s ease-in-out infinite; }
+@keyframes setPulse { 50% { box-shadow: 0 0 0 4px rgba(255,181,46,.3), 0 2px 0 #000; } }
+.pend-note { color: var(--ink-dim); font-size: .95rem; }
+.pend-note strong { color: #ffb52e; font-weight: 700; letter-spacing: .04em; }
 .b-score { color: #fff; }
 .b-amber { color: #ffb52e; }
 .b-go { color: var(--go); border-color: #2c5a37; }
@@ -275,7 +288,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
   <div class="console">
     <div class="console-head">
       <h1>Operator Console</h1>
-      <div class="hint"><kbd>Space</kbd> clock · <kbd>←</kbd> away ball · <kbd>→</kbd> home ball · <kbd>D</kbd> next down · <kbd>N</kbd> 1st &amp; 10 · <kbd>F</kbd> flag · <kbd>U</kbd> undo</div>
+      <div class="hint"><kbd>Space</kbd> clock · <kbd>←</kbd> away ball · <kbd>→</kbd> home ball · <kbd>D</kbd> next down · <kbd>N</kbd> 1st &amp; 10 · <kbd>Enter</kbd> set · <kbd>F</kbd> flag · <kbd>U</kbd> undo</div>
     </div>
 
     <div class="decks">
@@ -317,9 +330,14 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
         </div>
         <div class="row"><label>Quarter</label><div class="seg-btns" id="qtrBtns"></div></div>
         <div class="row"><label>Down</label><div class="seg-btns" id="downBtns"></div>
-          <input type="text" id="togoIn" maxlength="5" aria-label="Yards to go" style="flex:0 1 5em" placeholder="10">
+          <select id="togoIn" aria-label="Yards to go" style="flex:0 1 6em"></select>
           <button id="goalBtn">Goal</button>
           <button id="firstTen" class="b-amber">1st &amp; 10</button>
+          <button id="setDD" class="b-set">Set</button>
+        </div>
+        <div class="row pend-row" id="pendRow" hidden>
+          <span class="pend-note">On deck: <strong id="pendText"></strong> · not on the board until you press Set</span>
+          <button id="cancelDD">Cancel</button>
         </div>
         <div class="row" style="border-top:1px solid var(--console-line);padding-top:12px">
           <button class="b-flag b-big" id="flagBtn">Throw flag</button>
@@ -446,11 +464,21 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
   function render() {
     SIDES.forEach(renderTeam);
     const face = $("ddFace");
-    if (msg) { face.innerHTML = esc(msg.text); face.style.background = S[msg.team].fill; face.style.color = S[msg.team].text; }
+    let ddHTML;
+    if (msg) { ddHTML = esc(msg.text); face.style.background = S[msg.team].fill; face.style.color = S[msg.team].text; }
     else if (S.down && S.period < 5) {
-      face.innerHTML = `${ordHTML(S.down)}&nbsp;&amp;&nbsp;${esc((S.togo || "").toUpperCase())}`;
+      ddHTML = `${ordHTML(S.down)}&nbsp;&amp;&nbsp;${esc((S.togo || "").toUpperCase())}`;
       face.style.background = S[S.poss].fill; face.style.color = S[S.poss].text;
-    } else { face.innerHTML = "&nbsp;"; face.style.background = "#2a2c31"; face.style.color = "#fff"; }
+    } else { ddHTML = "&nbsp;"; face.style.background = "#2a2c31"; face.style.color = "#fff"; }
+    if (ddHTML !== lastDD) {
+      face.innerHTML = `<span class="dd-txt">${ddHTML}</span>`;
+      if (lastDD !== undefined) {
+        clearTimeout(ddTimer);
+        // while typing yards-to-go, animate once after the last keystroke instead of on every key
+        if (document.activeElement === $("togoIn")) ddTimer = setTimeout(animateDD, 450); else animateDD();
+      }
+      lastDD = ddHTML;
+    }
     $("midTop").classList.toggle("flag", S.flag.on);
     $("penTab").textContent = S.flag.pen;
     $("penTab").classList.toggle("show", S.flag.on && !!S.flag.pen);
@@ -466,10 +494,11 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
     $("againstIn").value = S.flag.against;
     if (document.activeElement !== $("playerIn")) $("playerIn").value = S.flag.player;
     [...$("qtrBtns").children].forEach((b, i) => b.setAttribute("aria-pressed", i === S.period));
-    [...$("downBtns").children].forEach((b, i) => b.setAttribute("aria-pressed", i + 1 === S.down));
-    if (document.activeElement !== $("togoIn")) $("togoIn").value = S.togo;
+    renderPending();
     renderClock(); save();
   }
+  let lastDD, ddTimer;
+  function animateDD() { const f = $("ddFace"); f.classList.remove("dd-anim"); void f.offsetWidth; f.classList.add("dd-anim"); }
   function renderClock() {
     $("clock").textContent = fmtClock(remaining());
     const b = $("clockBtn"); b.classList.toggle("running", S.running); b.textContent = S.running ? "Stop clock" : "Start clock";
@@ -528,8 +557,29 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
     if (i <= 4) S.clockMs = (i === 4 ? 600 : S.qtrLen) * 1000;
     S.period = i; render();
   }
-  function nextDown() { snap(); S.down = S.down >= 4 ? 1 : S.down + 1; if (S.down === 1) S.togo = "10"; render(); }
-  function firstTen() { snap(); S.down = 1; S.togo = "10"; render(); }
+  // Down & distance edits are staged in `pend` and only reach the board when Set is pressed.
+  let pend = null;
+  const pDown = () => pend ? pend.down : S.down;
+  const pTogo = () => pend ? pend.togo : S.togo;
+  const isPending = () => !!pend && (pend.down !== S.down || pend.togo !== S.togo);
+  function stage(down, togo) { pend = { down, togo }; renderPending(); }
+  function renderPending() {
+    [...$("downBtns").children].forEach((b, i) => b.setAttribute("aria-pressed", i + 1 === pDown()));
+    const sel = $("togoIn"), tg = String(pTogo() || "");
+    if (tg && ![...sel.options].some(o => o.value === tg)) sel.add(new Option(tg, tg));   // keeps an odd saved value selectable
+    sel.value = tg;
+    const p = isPending();
+    $("setDD").classList.toggle("pending", p);
+    $("pendRow").hidden = !p;
+    if (p) $("pendText").innerHTML = `${ordHTML(pDown())} &amp; ${esc((pTogo() || "").toUpperCase())}`;
+  }
+  function applyDD() {
+    if (!isPending()) { pend = null; renderPending(); return; }
+    snap(); S.down = pend.down; S.togo = pend.togo; pend = null; render();
+  }
+  function cancelDD() { pend = null; renderPending(); }
+  function nextDown() { const d = pDown() >= 4 ? 1 : pDown() + 1; stage(d, d === 1 ? "10" : pTogo()); }
+  function firstTen() { stage(1, "10"); }
   function setPoss(t) { snap(); S.poss = t; render(); }
   function toggleFlag() { snap(); S.flag.on = !S.flag.on; if (S.flag.on) setClockRunning(false); else S.flag.player = ""; render(); }
   function undo() { const prev = history.pop(); if (!prev) return; S = JSON.parse(prev); render(); }
@@ -569,7 +619,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 
   // ---- wire up ----
   PERIODS.forEach((p, i) => { const b = document.createElement("button"); b.textContent = p; b.onclick = () => setPeriod(i); $("qtrBtns").appendChild(b); });
-  [1, 2, 3, 4].forEach(d => { const b = document.createElement("button"); b.innerHTML = ordHTML(d); b.onclick = () => { snap(); S.down = d; render(); }; $("downBtns").appendChild(b); });
+  [1, 2, 3, 4].forEach(d => { const b = document.createElement("button"); b.innerHTML = ordHTML(d); b.onclick = () => stage(d, pTogo()); $("downBtns").appendChild(b); });
   $("penIn").innerHTML = PENALTIES.map(p => `<option>${p}</option>`).join("");
 
   document.querySelectorAll(".deck[data-team]").forEach(deck => {
@@ -609,9 +659,12 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
     if (s === 0 && m > 0 && S.period < 4) S.qtrLen = m * 60;
     render();
   };
-  $("togoIn").addEventListener("input", e => { S.togo = e.target.value.toUpperCase(); render(); });
-  $("goalBtn").onclick = () => { snap(); S.togo = "GOAL"; render(); };
+  $("togoIn").innerHTML = Array.from({ length: 30 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join("") + `<option value="GOAL">Goal</option>`;
+  $("togoIn").addEventListener("change", e => stage(pDown(), e.target.value));
+  $("goalBtn").onclick = () => stage(pDown(), "GOAL");
   $("firstTen").onclick = firstTen;
+  $("setDD").onclick = applyDD;
+  $("cancelDD").onclick = cancelDD;
   $("flagBtn").onclick = toggleFlag;
   $("penIn").onchange = e => { S.flag.pen = e.target.value; render(); };
   $("againstIn").onchange = e => { S.flag.against = e.target.value; render(); };
@@ -645,6 +698,8 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
     else if (k === "arrowright") setPoss("home");
     else if (k === "d") nextDown();
     else if (k === "n") firstTen();
+    else if (k === "enter") applyDD();
+    else if (k === "escape") cancelDD();
     else if (k === "f") toggleFlag();
     else if (k === "u") undo();
   });
