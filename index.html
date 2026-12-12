@@ -280,6 +280,151 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .confirm { color: var(--stop); font-weight: 600; }
 .file-btn { position: relative; overflow: hidden; display: inline-block; }
 .file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+a.btn-link { display: inline-block; font-family: var(--f-ui); font-size: 1.05rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
+  color: #111; background: linear-gradient(#ffc95a, #ffb52e); border: 1px solid #ffb52e; border-radius: 6px; padding: 9px 14px; box-shadow: 0 2px 0 #000; }
+a.btn-link.ghost { color: var(--ink); background: linear-gradient(#24272c, #17191c); border-color: #34373d; }
+a.btn-link:focus-visible { outline: 2px solid var(--flag); outline-offset: 2px; }
+
+/* ---------- PRODUCTION page (same file, opened at #producer) ---------- */
+body.mode-producer .wrap { display: none; }
+.producer { max-width: 1280px; margin: 0 auto; display: grid; gap: 14px; padding-bottom: 40px; }
+.pr-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.pr-head h1 { margin: 0; font-size: 1.15rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; }
+.pr-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 14px; }
+@media (max-width: 760px) { .pr-top { grid-template-columns: 1fr; } }
+.pr-screen { position: relative; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--console-line); border-radius: 6px; overflow: hidden; display: grid; place-items: center; }
+.pr-screen img, .pr-screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pr-default { font-family: var(--f-tv); font-weight: 900; font-style: italic; font-size: 1.7rem; text-transform: uppercase; color: #fff; text-align: center; line-height: 1.1; }
+.pr-default small { display: block; font-size: .8rem; font-style: normal; letter-spacing: .2em; color: var(--ink-dim); margin-top: 6px; }
+.pr-cap { color: var(--ink-dim); font-size: 1rem; }
+.pr-cap b { color: var(--ink); font-weight: 600; }
+.pr-note { margin: 0; color: var(--ink-dim); font-size: .95rem; }
+.pr-layouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pr-lay { display: grid; gap: 10px; justify-items: center; padding: 16px 10px; }
+.pr-lay[aria-pressed="true"] { color: #111; background: #ffb52e; border-color: #ffb52e; }
+.lay-ico { width: 104px; height: 58px; border: 2px solid currentColor; border-radius: 4px; position: relative; }
+.lay-ico.bc::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 7px; height: 12px; background: currentColor; border-radius: 2px; }
+.lay-ico.st::before { content: ""; position: absolute; inset: 4px 4px 19px; background: currentColor; opacity: .35; }
+.lay-ico.st::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: 4px; height: 12px; background: currentColor; }
+.pr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.pr-item { position: relative; border: 1px solid #34373d; border-radius: 6px; overflow: hidden; background: #16181b; }
+.pr-item.live { border-color: #ffb52e; box-shadow: 0 0 0 2px #ffb52e; }
+.pr-pick { display: grid; width: 100%; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; text-align: left; text-transform: none; letter-spacing: 0; }
+.pr-thumb { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.pr-thumb img, .pr-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.pr-name { padding: 8px 10px; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pr-badge { position: absolute; left: 6px; top: 6px; background: #ffb52e; color: #111; font-size: .75rem; font-weight: 700; letter-spacing: .1em; padding: 2px 7px; border-radius: 3px; }
+.pr-kind { position: absolute; left: 6px; bottom: 6px; background: rgba(0,0,0,.7); color: #fff; font-size: .72rem; letter-spacing: .1em; padding: 2px 6px; border-radius: 3px; }
+.pr-del { position: absolute; right: 6px; top: 6px; width: 32px; height: 32px; padding: 0; border-radius: 50%; background: rgba(0,0,0,.75); font-size: 1.1rem; line-height: 1; }
+.pr-del.sure { width: auto; padding: 0 10px; border-radius: 16px; background: var(--stop); color: #fff; font-size: .85rem; }
+.pr-msg { color: #ffb52e; font-size: .95rem; }
+
+
+/* ---------- OPERATOR CONSOLE: team bars, clock, field, next-play hub ---------- */
+.oc { display: grid; gap: 12px; }
+.oc button { touch-action: manipulation; }
+.oc-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.oc-top .view-btns { margin-left: auto; }
+.oc-tos { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; }
+.oc-tolbl { font-size: .8rem; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-dim); }
+.oc-pips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.oc-pips button { height: 30px; padding: 0; border-radius: 4px; background: linear-gradient(#ffe45c, #e8c300); border-color: #a88f00; box-shadow: 0 2px 0 #000; }
+.oc-pips button.used { background: #1a2230; border-color: #2e3a4e; }
+.oc-score { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: 10px; align-items: stretch; }
+.oc-team { --fill: #444; --txt: #fff; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 10px;
+  background: #0c0d0f; border: 1px solid var(--console-line); border-radius: 8px; overflow: hidden; }
+.oc-team.home { grid-template-columns: auto auto minmax(0, 1fr); }
+.oc-name { align-self: stretch; display: flex; align-items: center; padding: 0 14px; background: var(--fill); color: var(--txt);
+  font-family: var(--f-tv); font-weight: 900; font-style: italic; font-size: clamp(1.1rem, 2.6vw, 2rem); text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+.oc-team.home .oc-name { justify-content: flex-end; }
+.oc-pts { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; padding: 0 4px; }
+.oc-poss { width: 44px; height: 44px; padding: 0; border-radius: 50%; margin: 0 8px; display: grid; place-items: center; color: #555b66; }
+.oc-poss::before { content: ""; border: 9px solid transparent; }
+#ocAwayPoss::before { border-right: 13px solid currentColor; margin-left: -10px; }
+#ocHomePoss::before { border-left: 13px solid currentColor; margin-right: -10px; }
+.oc-poss.on { color: #fff; background: radial-gradient(circle at 35% 30%, #ff8a3d, #d94a0c); border-color: #ff8a3d; }
+.oc-mid { display: grid; gap: 8px; }
+.oc-clockrow { display: grid; grid-template-columns: 1.6fr 1fr; gap: 8px; }
+.oc-clock { font-size: clamp(1.8rem, 4.4vw, 2.8rem); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .02em; padding: 4px 8px; }
+.oc-clock.running { color: #fff; background: linear-gradient(#e2532e, #b53514); border-color: #ff7a52; }
+.oc-qtr { font-size: clamp(1.1rem, 2.4vw, 1.6rem); }
+.oc-dd { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.oc-box { display: grid; gap: 2px; padding: 6px 4px; background: #0d1622; border-color: #24344a; }
+.oc-box small { font-size: .78rem; letter-spacing: .14em; color: var(--ink-dim); }
+.oc-box b { font-size: clamp(1.6rem, 3.6vw, 2.4rem); line-height: 1; color: #fff; font-weight: 700; }
+.oc-box b small { font-size: .8rem; letter-spacing: .06em; display: block; color: var(--ink-dim); }
+.oc-editor { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)) auto; gap: 10px; align-items: center;
+  background: #0d1622; border: 1px solid #2f4664; border-radius: 8px; padding: 10px; }
+.ed-col { display: grid; justify-items: center; gap: 4px; }
+.ed-col small { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); }
+.ed-col b { min-width: 3.2em; text-align: center; font-size: clamp(1.6rem, 3.6vw, 2.4rem); line-height: 1.1; color: #111; background: #eef1f5; border-radius: 6px; padding: 2px 10px; }
+.ed-col b small { display: block; font-size: .7rem; letter-spacing: .08em; color: #4a5160; }
+.ed-col span { display: flex; gap: 6px; }
+.ed-col span button { width: 52px; height: 44px; padding: 0; font-size: 1.6rem; line-height: 1; }
+.ed-cancel, .ed-apply { height: 52px; }
+.ed-apply { color: #111; background: linear-gradient(#ffc95a, #ffb52e); border-color: #ffb52e; }
+.ed-hint { grid-column: 1 / -1; margin: 0; text-align: center; color: #ffb52e; font-size: .95rem; }
+@media (max-width: 700px) { .oc-editor { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ed-cancel { grid-row: 2; } .ed-apply { grid-row: 2; grid-column: 3; } }
+
+.field { --ezL: #8a1c1c; --ezR: #1f4fa0; position: relative; aspect-ratio: 3.4 / 1; border-radius: 8px; overflow: hidden; cursor: crosshair; touch-action: none;
+  background: repeating-linear-gradient(90deg, #1f6b34 0 calc(100% / 24), #1c6330 calc(100% / 24) calc(100% / 12)); border: 1px solid #2c5a37;
+  -webkit-user-select: none; user-select: none; }
+.ez { position: absolute; top: 0; bottom: 0; width: calc(100% / 12); display: grid; place-items: center; overflow: hidden; }
+.ez.l { left: 0; background: var(--ezL); } .ez.r { right: 0; background: var(--ezR); }
+.ez span { writing-mode: vertical-rl; font-family: var(--f-tv); font-weight: 900; font-style: italic; font-size: clamp(.8rem, 1.8vw, 1.3rem); color: rgba(255,255,255,.85); text-transform: uppercase; white-space: nowrap; }
+.ez.l span { transform: rotate(180deg); }
+.f-lines { position: absolute; inset: 0; pointer-events: none; }
+.f-lines i { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: rgba(255,255,255,.28); }
+.f-lines i.goal { background: rgba(255,255,255,.75); width: 3px; }
+.f-lines b { position: absolute; top: 50%; transform: translate(-50%, -50%); font-family: Georgia, "Times New Roman", serif; font-weight: 700;
+  font-size: clamp(1.2rem, 4.4vw, 3.2rem); color: rgba(255,255,255,.22); }
+.f-lines u { position: absolute; bottom: 6%; width: 1px; height: 7%; background: rgba(255,255,255,.3); text-decoration: none; }
+.f-los, .f-fd { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; pointer-events: none; transition: left .25s ease; }
+.f-los { background: #fff; box-shadow: 0 0 6px rgba(0,0,0,.4); }
+.f-los.ghost { background: rgba(255,255,255,.35); width: 2px; margin-left: -1px; }
+.f-fd { background: #ffe13a; box-shadow: 0 0 8px rgba(255,225,58,.6); }
+.f-ball { position: absolute; top: 50%; width: clamp(34px, 5vw, 56px); aspect-ratio: 1.7; transform: translate(-50%, -50%); pointer-events: none; transition: left .25s ease;
+  border-radius: 50%; background: radial-gradient(ellipse at 40% 35%, #a5542c, #6b2e12 70%); box-shadow: 0 4px 8px rgba(0,0,0,.5); }
+.f-ball::after { content: ""; position: absolute; left: 30%; right: 30%; top: 46%; height: 2px; background: #fff;
+  box-shadow: 0 -3px 0 -1px transparent; }
+.f-ball i { position: absolute; top: 50%; border: 10px solid transparent; transform: translateY(-50%); }
+.f-ball.dir-r i { left: 108%; border-left: 14px solid var(--arrow, #ff5a44); }
+.f-ball.dir-l i { right: 108%; border-right: 14px solid var(--arrow, #ff5a44); }
+.f-box { position: absolute; bottom: 6px; transform: translateX(-50%); min-width: 26px; padding: 1px 6px; text-align: center; pointer-events: none; transition: left .25s ease;
+  background: #111; color: #ff5a44; border: 2px solid #ff5a44; border-radius: 3px; font-weight: 700; font-size: 1.1rem; }
+.field.no-spot .f-ball, .field.no-spot .f-los, .field.no-spot .f-fd, .field.no-spot .f-box { display: none; }
+
+.oc-hub { display: grid; grid-template-columns: 1fr 1fr auto 1fr 1fr; gap: 10px; align-items: center; }
+.hub-b { height: 58px; font-size: 1.15rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.hub-next { width: 108px; height: 108px; border-radius: 50%; font-size: 1.3rem; line-height: 1.05; color: #111;
+  background: radial-gradient(circle at 40% 30%, #fff3b0, #ffd23a 60%, #e0a800); border: 4px solid #6b5600; box-shadow: 0 0 0 4px #2a2c31, 0 4px 0 #000; }
+.ico-flag { width: 16px; height: 18px; position: relative; display: inline-block; }
+.ico-flag::before { content: ""; position: absolute; left: 1px; top: 0; bottom: 0; width: 2px; background: currentColor; }
+.ico-flag::after { content: ""; position: absolute; left: 3px; top: 1px; width: 12px; height: 9px; background: var(--flag); }
+.oc-start { justify-self: center; width: min(360px, 100%); height: 64px; font-size: 1.6rem; color: var(--go); border: 2px solid #2c5a37; }
+.oc-start.running { color: #fff; background: linear-gradient(#e2532e, #b53514); border-color: #ff7a52; }
+@media (max-width: 700px) {
+  .oc-score { grid-template-columns: 1fr 1fr; } .oc-mid { grid-column: 1 / -1; grid-row: 1; }
+  .oc-hub { grid-template-columns: 1fr 1fr; } .hub-next { grid-column: 1 / -1; justify-self: center; grid-row: 1; }
+}
+
+.setup { border-top: 1px solid var(--console-line); padding-top: 12px; }
+.setup > summary { cursor: pointer; font-size: .95rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-dim); padding: 8px 0; }
+.setup[open] > summary { margin-bottom: 14px; color: var(--ink); }
+.setup > * + * { margin-top: 18px; }
+
+.modal { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgba(0,0,0,.6); }
+.modal-card { width: min(560px, 100%); max-height: 90vh; overflow: auto; background: #101826; border: 1px solid #2f4664; border-radius: 10px; padding: 18px; display: grid; gap: 14px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+.modal-card h3 { margin: 0; text-align: center; font-size: 1.3rem; letter-spacing: .12em; text-transform: uppercase; }
+.modal-card .row { justify-content: center; }
+.m-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.m-grid button { min-height: 52px; }
+.m-team { --fill: #444; --txt: #fff; display: grid; gap: 8px; }
+.m-team h4 { margin: 0; padding: 6px 10px; text-align: center; background: var(--fill); color: var(--txt); border-radius: 5px; font-family: var(--f-tv); font-style: italic; font-weight: 900; text-transform: uppercase; }
+.m-pick { --fill: #444; --txt: #fff; min-height: 72px; font-family: var(--f-tv); font-style: italic; font-weight: 900; font-size: 1.5rem;
+  border-left: 14px solid var(--fill); }
+.m-close { justify-self: center; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
@@ -351,11 +496,64 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
   <button class="dock-pill" id="dockShow" hidden>Show scoreboard</button>
 
   <div class="console">
-    <div class="console-head">
-      <h1>Operator Console</h1>
-      <div class="seg-btns view-btns" role="group" aria-label="Scoreboard view">
-        <button id="viewBroadcast">Broadcast view</button><button id="viewStadium">Stadium view</button>
+    <div class="oc" id="oc">
+      <div class="oc-top">
+        <button id="ocMenu" aria-expanded="false">☰ Setup</button>
+        <button id="ocUndo">↶ Undo</button>
+        <div class="seg-btns view-btns" role="group" aria-label="Scoreboard view">
+          <button id="viewBroadcast">Broadcast</button><button id="viewStadium">Stadium</button>
+        </div>
+        <a class="btn-link ghost" href="#producer" target="arena-producer">Production ▸</a>
+        <button id="ocHorn">Horn</button>
       </div>
+
+      <div class="oc-tos"><span class="oc-pips" id="ocAwayTO"></span><span class="oc-tolbl">Timeouts</span><span class="oc-pips" id="ocHomeTO"></span></div>
+
+      <div class="oc-score">
+        <div class="oc-team" id="ocAway"><span class="oc-name" id="ocAwayName"></span><span class="oc-pts" id="ocAwayPts"></span><button class="oc-poss" id="ocAwayPoss" aria-label="Give away team the ball"></button></div>
+        <div class="oc-mid">
+          <div class="oc-clockrow"><button class="oc-clock" id="ocClock" aria-label="Adjust clock">15:00</button><button class="oc-qtr" id="ocQtr" aria-label="Change quarter">QTR 1</button></div>
+          <div class="oc-dd">
+            <button class="oc-box" data-edit><small>Down</small><b id="ocDown">1</b></button>
+            <button class="oc-box" data-edit><small>Yds to go</small><b id="ocTogo">10</b></button>
+            <button class="oc-box" data-edit><small>Ball on</small><b id="ocBall">25</b></button>
+          </div>
+        </div>
+        <div class="oc-team home" id="ocHome"><button class="oc-poss" id="ocHomePoss" aria-label="Give home team the ball"></button><span class="oc-pts" id="ocHomePts"></span><span class="oc-name" id="ocHomeName"></span></div>
+      </div>
+
+      <div class="field" id="field" aria-label="Field: tap to spot the ball">
+        <div class="ez l" id="ezL"><span id="ezLName"></span></div>
+        <div class="ez r" id="ezR"><span id="ezRName"></span></div>
+        <div class="f-lines" id="fLines"></div>
+        <i class="f-los ghost" id="fLosOld"></i>
+        <i class="f-fd" id="fFd"></i><i class="f-los" id="fLos"></i>
+        <span class="f-ball" id="fBall"><i></i></span>
+        <span class="f-box" id="fBox"></span>
+      </div>
+
+      <div class="oc-editor" id="ocEditor" hidden>
+        <button class="ed-cancel" id="edCancel">✕ Cancel</button>
+        <div class="ed-col"><small>Down</small><b id="edDown"></b><span><button data-step="down" data-d="-1" aria-label="Down minus">‹</button><button data-step="down" data-d="1" aria-label="Down plus">›</button></span></div>
+        <div class="ed-col"><small>To go</small><b id="edTogo"></b><span><button data-step="togo" data-d="-1" aria-label="Yards to go minus">‹</button><button data-step="togo" data-d="1" aria-label="Yards to go plus">›</button></span></div>
+        <div class="ed-col"><small>Ball on</small><b id="edBall"></b><span><button data-step="ball" data-d="-1" aria-label="Move ball left">‹</button><button data-step="ball" data-d="1" aria-label="Move ball right">›</button></span></div>
+        <button class="ed-apply" id="edApply">✓ Apply</button>
+        <p class="ed-hint" id="edHint"></p>
+      </div>
+
+      <div class="oc-hub">
+        <button class="hub-b" data-hub="penalty"><i class="ico-flag"></i>Penalty</button>
+        <button class="hub-b" data-hub="punt">Punt</button>
+        <button class="hub-next" id="hubNext">Next<br>play</button>
+        <button class="hub-b" data-hub="points">+ Points</button>
+        <button class="hub-b" data-hub="poss">⇄ Poss.</button>
+      </div>
+      <button class="oc-start" id="ocStart">Start</button>
+    </div>
+
+    <details class="setup" id="setup">
+    <summary>Setup: team names, colors, logos, records &amp; all controls</summary>
+    <div class="console-head">
       <div class="hint"><kbd>Space</kbd> clock · <kbd>←</kbd> away ball · <kbd>→</kbd> home ball · <kbd>D</kbd> next down · <kbd>N</kbd> 1st &amp; 10 · <kbd>Enter</kbd> set · <kbd>F</kbd> flag · <kbd>V</kbd> switch view · <kbd>U</kbd> undo</div>
     </div>
 
@@ -403,7 +601,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
           <button id="firstTen" class="b-amber">1st &amp; 10</button>
           <button id="setDD" class="b-set">Set</button>
         </div>
-        <div class="row"><label for="ballIn">Ball on</label><select id="ballIn" style="flex:0 1 6em"></select><span class="pill">Shows in stadium view</span></div>
+        <div class="row"><span class="pill">Spot the ball by tapping the field above</span></div>
         <div class="row pend-row" id="pendRow" hidden>
           <span class="pend-note">On deck: <strong id="pendText"></strong> · not on the board until you press Set</span>
           <button id="cancelDD">Cancel</button>
@@ -444,17 +642,199 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
       <div class="row">
         <button id="undoBtn">Undo</button>
         <button id="fsBtn">Full screen</button>
-        <span class="file-btn"><button tabindex="-1">Stadium picture or video</button><input type="file" id="mediaIn" accept="image/*,video/*" aria-label="Upload stadium picture or video"></span>
-        <button id="mediaClear" hidden>Remove picture</button>
+        <a class="btn-link" id="prodLink" href="#producer" target="arena-producer">Production: pictures &amp; videos ▸</a>
         <label class="pill"><input type="checkbox" id="hornIn" checked> Horn at 0:00</label>
       </div>
       <div class="row" id="resetArea"></div>
     </div>
+    </details>
   </div>
+</div>
+<div class="modal" id="modal" hidden><div class="modal-card" id="modalCard" role="dialog" aria-modal="true"></div></div>
+
+<div class="producer" id="producer" hidden>
+  <div class="pr-head">
+    <h1>Production</h1>
+    <a class="btn-link ghost" id="toControl" href="./">◂ Control Center</a>
+  </div>
+  <div class="pr-top">
+    <section class="deck">
+      <h2>On the board now</h2>
+      <div class="pr-screen" id="prScreen"></div>
+      <div class="row" style="justify-content:space-between">
+        <span class="pr-cap" id="prCap"></span>
+        <button id="prClear">Show team matchup</button>
+      </div>
+    </section>
+    <section class="deck">
+      <h2>Layouts</h2>
+      <div class="pr-layouts" role="group" aria-label="Scoreboard layout">
+        <button class="pr-lay" data-view="broadcast"><i class="lay-ico bc"></i>Broadcast</button>
+        <button class="pr-lay" data-view="stadium"><i class="lay-ico st"></i>Stadium</button>
+      </div>
+      <p class="pr-note">Pictures and videos play on the Stadium layout, above the score strip. Tap any item below to put it on the board.</p>
+    </section>
+  </div>
+  <section class="deck">
+    <div class="row" style="justify-content:space-between">
+      <h2>Content</h2>
+      <span class="file-btn"><button tabindex="-1">Upload pictures or videos</button><input type="file" id="prUpload" accept="image/*,video/*" multiple aria-label="Upload pictures or videos"></span>
+    </div>
+    <span class="pr-msg" id="prMsg" hidden></span>
+    <div class="pr-grid" id="prGrid"></div>
+    <p class="pr-note" id="prEmpty">Nothing uploaded yet. Pictures and videos are saved in this browser on this device.</p>
+  </section>
 </div>
 
 <script>
+// Media library shared by the Control Center and the Production page (same browser, same device).
+const MEDIA_KEY = "arena-scoreboard-v3";
+const MediaDB = (() => {
+  let dbp;
+  const open = () => dbp || (dbp = new Promise((res, rej) => {
+    const r = indexedDB.open("arena-scoreboard-media", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("items", { keyPath: "id" });
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  }));
+  const run = (mode, fn) => open().then(db => new Promise((res, rej) => {
+    const t = db.transaction("items", mode), req = fn(t.objectStore("items"));
+    t.oncomplete = () => res(req.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error);
+  }));
+  return {
+    all: () => run("readonly", s => s.getAll()),
+    get: id => run("readonly", s => s.get(id)),
+    put: item => run("readwrite", s => s.put(item)),
+    del: id => run("readwrite", s => s.delete(id))
+  };
+})();
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+if (location.hash === "#producer") document.body.classList.add("mode-producer");
+addEventListener("hashchange", () => location.reload());
+
+// ---------- PRODUCTION page ----------
 (() => {
+  if (!document.body.classList.contains("mode-producer")) return;
+  const $ = id => document.getElementById(id);
+  const VKEY = MEDIA_KEY + "-view", LKEY = MEDIA_KEY + "-live";
+  const get = k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+  const set = (k, v) => { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  document.title = "Production · Arena Scoreboard";
+  $("producer").hidden = false;
+
+  let items = [], urls = {}, armed = null;
+  const urlFor = it => urls[it.id] || (urls[it.id] = URL.createObjectURL(it.blob));
+  const msg = t => { $("prMsg").textContent = t || ""; $("prMsg").hidden = !t; };
+
+  function renderLayouts() {
+    const v = get(VKEY) || "broadcast";
+    document.querySelectorAll(".pr-lay").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === v));
+  }
+  let shown = null;
+  function renderNow() {
+    const live = items.find(i => i.id === get(LKEY)), scr = $("prScreen");
+    if (live) {
+      if (shown !== live.id) {   // don't restart a playing video on every refresh
+        scr.innerHTML = live.type === "video"
+          ? `<video src="${urlFor(live)}" muted loop playsinline autoplay></video>`
+          : `<img src="${urlFor(live)}" alt="">`;
+        shown = live.id;
+      }
+      $("prCap").innerHTML = `${live.type === "video" ? "Video" : "Picture"}: <b>${esc(live.name)}</b>`;
+    } else {
+      let a = "AWAY", h = "HOME";
+      try { const s = JSON.parse(localStorage.getItem(MEDIA_KEY)); if (s && s.home) { a = s.away.name; h = s.home.name; } } catch (e) {}
+      scr.innerHTML = `<div class="pr-default">${esc(a)} vs ${esc(h)}<small>TEAM MATCHUP</small></div>`;
+      $("prCap").innerHTML = "<b>Team matchup</b> (default)";
+      shown = null;
+    }
+    $("prClear").hidden = !live;
+    if ((get(VKEY) || "broadcast") !== "stadium") $("prCap").innerHTML += " · shows when the Stadium layout is on";
+  }
+  function renderGrid() {
+    const live = get(LKEY);
+    $("prEmpty").hidden = items.length > 0;
+    $("prGrid").innerHTML = items.map(it => `
+      <div class="pr-item${it.id === live ? " live" : ""}" data-id="${it.id}">
+        <button class="pr-pick" data-pick="${it.id}" aria-label="Put ${esc(it.name)} on the board">
+          <span class="pr-thumb">${it.type === "video" ? `<video src="${urlFor(it)}#t=0.5" muted playsinline preload="metadata"></video>` : `<img src="${urlFor(it)}" alt="">`}
+            ${it.id === live ? `<span class="pr-badge">ON BOARD</span>` : ""}<span class="pr-kind">${it.type === "video" ? "VIDEO" : "PICTURE"}</span></span>
+          <span class="pr-name">${esc(it.name)}</span>
+        </button>
+        <button class="pr-del${armed === it.id ? " sure" : ""}" data-del="${it.id}" aria-label="Delete ${esc(it.name)}">${armed === it.id ? "Delete?" : "×"}</button>
+      </div>`).join("");
+  }
+  const renderAll = () => { renderLayouts(); renderNow(); renderGrid(); };
+  async function reload() {
+    try { items = (await MediaDB.all()).sort((a, b) => b.added - a.added); }
+    catch (e) { items = []; msg("This browser won't let the page save pictures or videos (private browsing?)."); }
+    renderAll();
+  }
+
+  function goLive(id) { set(LKEY, id); if (id) set(VKEY, "stadium"); renderAll(); }
+  $("prGrid").addEventListener("click", async e => {
+    const del = e.target.closest("[data-del]"), pick = e.target.closest("[data-pick]");
+    if (del) {
+      const id = del.dataset.del;
+      if (armed !== id) { armed = id; renderGrid(); return; }
+      armed = null;
+      if (get(LKEY) === id) set(LKEY, "");
+      await MediaDB.del(id).catch(() => {});
+      if (urls[id]) { URL.revokeObjectURL(urls[id]); delete urls[id]; }
+      return reload();
+    }
+    if (pick) { armed = null; goLive(pick.dataset.pick); }
+  });
+  $("prClear").onclick = () => goLive("");
+  document.querySelectorAll(".pr-lay").forEach(b => b.onclick = () => { set(VKEY, b.dataset.view); renderAll(); });
+
+  // pictures are shrunk to 1920 px wide; videos are saved as they are
+  const shrink = f => new Promise((res, rej) => {
+    const img = new Image(), u = URL.createObjectURL(f);
+    img.onload = () => {
+      const k = Math.min(1, 1920 / img.width), c = document.createElement("canvas");
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      c.toBlob(b => b ? res(b) : rej(new Error("shrink")), "image/jpeg", .88);
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); rej(new Error("load")); };
+    img.src = u;
+  });
+  $("prUpload").addEventListener("change", async e => {
+    const files = [...e.target.files]; e.target.value = "";
+    if (!files.length) return;
+    msg(`Saving ${files.length} file${files.length > 1 ? "s" : ""}…`);
+    let firstId = null, failed = 0;
+    for (const f of files) {
+      const isVid = f.type.startsWith("video/");
+      try {
+        const blob = isVid ? f : await shrink(f);
+        const it = { id: newId(), type: isVid ? "video" : "image", name: f.name.replace(/\.[^.]+$/, "") || (isVid ? "Video" : "Picture"), blob, added: Date.now() };
+        await MediaDB.put(it); firstId = firstId || it.id;
+      } catch (err) { failed++; }
+    }
+    msg(failed ? `${failed} file${failed > 1 ? "s" : ""} couldn't be saved (too big for this browser, or not a picture or video).` : "");
+    await reload();
+    if (firstId && files.length === 1) goLive(firstId);   // a single upload goes straight on the board
+  });
+
+  // back to the Control Center: close this tab if the console opened it, otherwise go there
+  $("toControl").addEventListener("click", e => {
+    e.preventDefault();
+    try { if (window.opener && !window.opener.closed) { window.opener.focus(); window.close(); } } catch (err) {}
+    setTimeout(() => { location.href = location.pathname + location.search; }, 150);
+  });
+  addEventListener("storage", e => {
+    if (e.key === VKEY || e.key === LKEY) renderAll();
+    else if (e.key === MEDIA_KEY && !get(LKEY)) renderNow();   // team names changed in the Control Center
+  });
+  reload();
+})();
+</script>
+
+<script>
+(() => {
+  if (document.body.classList.contains("mode-producer")) return;
   const $ = id => document.getElementById(id);
   const SIDES = ["away", "home"];
   const PERIODS = ["1ST","2ND","3RD","4TH","OT","HALF","FINAL"];
@@ -479,17 +859,20 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
   const fresh = () => ({
     away: team("AWAY", "#8a1c1c"), home: team("HOME", "#1f4fa0"),
     period: 0, qtrLen: 900, clockMs: 900000, running: false, startedAt: 0,
-    poss: "home", down: 1, togo: "10", ballOn: "",
+    poss: "home", down: 1, togo: "10", ballOn: "", yl: null, halfClock: false,
     flag: { on: false, pen: "HOLDING", against: "OFFENSE", player: "" }
   });
   // Example game so the board opens lit; "New game" clears scores and keeps teams.
   let S = Object.assign(fresh(), {
     away: team("BEARS", "#C83803", { rec: "8-2" }),
     home: team("LIONS", "#0076B6", { rec: "8-2", score: 3 }),
-    ballOn: "25",
+    ballOn: "25", yl: 75,
     poss: "home"
   });
   try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved && saved.home) S = Object.assign(fresh(), saved); } catch (e) {}
+  // Field position: S.yl runs 0-100 from the away (left) goal line to the home (right) goal line.
+  // Away drives right, home drives left. Older saves only had "ball on"; assume the offense's own side.
+  if (S.yl === null && +S.ballOn) S.yl = S.poss === "away" ? +S.ballOn : 100 - +S.ballOn;
 
   const history = [];
   const snap = () => { history.push(JSON.stringify({ ...S, clockMs: remaining(), running: false })); if (history.length > 60) history.shift(); };
@@ -556,7 +939,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
     $("penTab").textContent = S.flag.pen;
     $("penTab").classList.toggle("show", S.flag.on && !!S.flag.pen);
     $("qtr").innerHTML = periodHTML(S.period);
-    const showClock = S.period < 5;
+    const showClock = S.period < 5 || (S.period === 5 && S.halfClock);
     $("clock").hidden = !showClock; $("sep").hidden = !showClock;
     // console
     $("flagBtn").classList.toggle("on", S.flag.on);
@@ -568,6 +951,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
     if (document.activeElement !== $("playerIn")) $("playerIn").value = S.flag.player;
     [...$("qtrBtns").children].forEach((b, i) => b.setAttribute("aria-pressed", i === S.period));
     renderPending();
+    renderOC();
     renderClock(); save();
   }
   let lastDD, ddTimer;
@@ -597,7 +981,8 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
     if (dd.dataset.h !== html) { dd.innerHTML = `<span class="dd-txt">${html}</span>`; dd.dataset.h = html; }
     $("stBallL").classList.toggle("on", S.poss === "away");
     $("stBallR").classList.toggle("on", S.poss === "home");
-    if (S.period >= 5) { $("stClock").textContent = PERIODS[S.period]; $("stQtr").textContent = ""; }
+    if (S.period === 5 && S.halfClock) $("stQtr").textContent = "HALFTIME";
+    else if (S.period >= 5) { $("stClock").textContent = PERIODS[S.period]; $("stQtr").textContent = ""; }
     else $("stQtr").textContent = S.period < 4 ? "QTR " + (S.period + 1) : "OVERTIME";
     const sp = $("stSpot"), off = offender();
     sp.classList.toggle("flag", S.flag.on);
@@ -606,8 +991,12 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
   }
   function renderClock() {
     $("clock").textContent = fmtClock(remaining());
-    if (S.period < 5) $("stClock").textContent = fmtClock(remaining());
+    if (S.period < 5 || S.halfClock) $("stClock").textContent = fmtClock(remaining());
     const b = $("clockBtn"); b.classList.toggle("running", S.running); b.textContent = S.running ? "Stop clock" : "Start clock";
+    const oc = $("ocClock"), st = $("ocStart");
+    oc.textContent = S.period >= 5 && !S.halfClock ? PERIODS[S.period] : fmtClock(remaining());
+    oc.classList.toggle("running", S.running);
+    st.classList.toggle("running", S.running); st.textContent = S.running ? "Stop" : "Start";
   }
 
   // ---- animations ----
@@ -627,7 +1016,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
   let hornFired = false;
   function tick() {
     if (S.running) {
-      if (remaining() <= 0) { S.clockMs = 0; S.running = false; render(); if (!hornFired) { hornFired = true; horn(); } }
+      if (remaining() <= 0) { S.clockMs = 0; S.running = false; render(); if (!hornFired) { hornFired = true; horn(); endOfPeriod(); } }
       else { hornFired = false; renderClock(); }
     }
     requestAnimationFrame(tick);
@@ -643,18 +1032,20 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
   }
   function setPeriod(i) {
     snap();
-    if (i === 2 && S.period < 2) { S.home.to = 3; S.away.to = 3; }   // timeouts reset at halftime
+    if (i === 2 && (S.period < 2 || S.period === 5)) { S.home.to = 3; S.away.to = 3; }   // timeouts reset at halftime
     S.running = false;
     if (i <= 4) S.clockMs = (i === 4 ? 600 : S.qtrLen) * 1000;
-    S.period = i; render();
+    S.period = i; S.halfClock = false; render();
   }
   // Down & distance edits are staged in `pend` and only reach the board when Set is pressed.
-  let pend = null;
+  let pend = null, edOpen = false, spotMode = "";   // spotMode "fresh": wherever the ball is spotted it's 1st & 10 (punts, kickoffs)
   const pDown = () => pend ? pend.down : S.down;
   const pTogo = () => pend ? pend.togo : S.togo;
-  const pBall = () => pend ? pend.ballOn : (S.ballOn || "");
-  const isPending = () => !!pend && (pend.down !== S.down || pend.togo !== S.togo || pend.ballOn !== (S.ballOn || ""));
-  function stage(down, togo, ballOn = pBall()) { pend = { down, togo, ballOn }; renderPending(); }
+  const pYl = () => pend ? pend.yl : S.yl;
+  const ballOnOf = yl => yl == null ? "" : String(yl <= 50 ? yl : 100 - yl);
+  const pBall = () => ballOnOf(pYl());
+  const isPending = () => !!pend && (pend.down !== S.down || pend.togo !== S.togo || pend.yl !== S.yl);
+  function stage(down, togo, yl = pYl()) { pend = { down, togo: String(togo), yl }; renderPending(); renderOC(); }
   function renderPending() {
     [...$("downBtns").children].forEach((b, i) => b.setAttribute("aria-pressed", i + 1 === pDown()));
     const sel = $("togoIn"), tg = String(pTogo() || "");
@@ -664,17 +1055,15 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
     $("setDD").classList.toggle("pending", p);
     $("pendRow").hidden = !p;
     if (p) $("pendText").innerHTML = `${ordHTML(pDown())} &amp; ${esc((pTogo() || "").toUpperCase())}` + (pBall() ? ` · ball on ${esc(pBall())}` : "");
-    const bs = $("ballIn"), bv = pBall();
-    if (bv && ![...bs.options].some(o => o.value === bv)) bs.add(new Option(bv, bv));
-    bs.value = bv;
   }
   function applyDD() {
-    if (!isPending()) { pend = null; renderPending(); return; }
-    snap(); S.down = pend.down; S.togo = pend.togo; S.ballOn = pend.ballOn; pend = null; render();
+    if (!isPending()) { pend = null; edOpen = false; spotMode = ""; renderPending(); renderOC(); return; }
+    edOpen = false; spotMode = "";
+    snap(); S.down = pend.down; S.togo = pend.togo; S.yl = pend.yl; S.ballOn = ballOnOf(pend.yl); pend = null; render();
   }
-  function cancelDD() { pend = null; renderPending(); }
+  function cancelDD() { pend = null; edOpen = false; spotMode = ""; renderPending(); renderOC(); }
   function nextDown() { const d = pDown() >= 4 ? 1 : pDown() + 1; stage(d, d === 1 ? "10" : pTogo()); }
-  function firstTen() { stage(1, "10"); }
+  function firstTen() { stage(1, firstTogo(pYl(), S.poss)); }
   function setPoss(t) { snap(); S.poss = t; render(); }
   let tossTimer;
   function tossFlag() {
@@ -694,8 +1083,8 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 
   // ---- horn & wake lock ----
   let actx;
-  function horn() {
-    if (!$("hornIn").checked) return;
+  function horn(force) {
+    if (!force && !$("hornIn").checked) return;
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
       const t0 = actx.currentTime, g = actx.createGain();
@@ -770,8 +1159,6 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
   $("togoIn").innerHTML = Array.from({ length: 30 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join("") + `<option value="GOAL">Goal</option>`;
   $("togoIn").addEventListener("change", e => stage(pDown(), e.target.value));
   $("goalBtn").onclick = () => stage(pDown(), "GOAL");
-  $("ballIn").innerHTML = `<option value="">—</option>` + Array.from({ length: 50 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join("");
-  $("ballIn").addEventListener("change", e => stage(pDown(), pTogo(), e.target.value));
   $("firstTen").onclick = firstTen;
   $("setDD").onclick = applyDD;
   $("cancelDD").onclick = cancelDD;
@@ -790,7 +1177,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
       const keep = { away: S.away, home: S.home };
       S = fresh();
       SIDES.forEach(t => { S[t] = Object.assign({}, keep[t], { score: 0, to: 3 }); });
-      showResetButton(); render();
+      showResetButton(); render(); openModal("receive");
     };
   }
   showResetButton();
@@ -809,12 +1196,238 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
     else if (k === "d") nextDown();
     else if (k === "n") firstTen();
     else if (k === "enter") applyDD();
-    else if (k === "escape") cancelDD();
+    else if (k === "escape") { if (!$("modal").hidden) closeModal(); else closeEditor(); }
     else if (k === "f") toggleFlag();
     else if (k === "u") undo();
     else if (k === "v") setView(view === "stadium" ? "broadcast" : "stadium");
   });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && S.running) requestWake(); });
+
+
+  // ---- operator console: field, editor, next-play hub, dialogs ----
+  const dirOf = t => t === "away" ? 1 : -1;
+  const goalDist = (yl, t) => t === "away" ? 100 - yl : yl;
+  const firstTogo = (yl, t) => yl != null && goalDist(yl, t) <= 10 ? "GOAL" : "10";
+  function lineOf(yl, togo, t) {
+    if (yl == null) return null;
+    if (String(togo).toUpperCase() === "GOAL") return t === "away" ? 100 : 0;
+    const n = parseInt(togo, 10); if (!n) return null;
+    return Math.max(0, Math.min(100, yl + dirOf(t) * n));
+  }
+  const fieldX = yl => (10 + yl) / 120 * 100 + "%";
+  // the line to gain stays put while the ball moves; reaching it is a new 1st down
+  function moveBall(yl) {
+    yl = Math.max(1, Math.min(99, Math.round(yl)));
+    const t = S.poss;
+    if (spotMode === "fresh" || pYl() == null) return stage(1, firstTogo(yl, t), yl);
+    const line = lineOf(pYl(), pTogo(), t);
+    if (line == null) return stage(pDown() || 1, pTogo() || "10", yl);
+    const left = dirOf(t) * (line - yl);
+    if (left <= 0) return stage(1, firstTogo(yl, t), yl);
+    stage(pDown() || 1, line === 0 || line === 100 ? "GOAL" : String(left), yl);
+  }
+  function openEditor(hint) {
+    if (!pend) pend = { down: S.down || 1, togo: String(S.togo || "10"), yl: S.yl };
+    edOpen = true; $("edHint").textContent = hint || "Tap or drag on the field to spot the ball, then Apply.";
+    renderPending(); renderOC();
+  }
+  const closeEditor = () => cancelDD();
+  function step(what, d) {
+    if (!pend) openEditor();
+    const t = S.poss, yl = pYl();
+    if (what === "down") stage(Math.min(4, Math.max(1, (pDown() || 1) + d)), pTogo());
+    else if (what === "ball") moveBall((yl == null ? (t === "away" ? 25 : 75) : yl) + d);
+    else {
+      const max = yl == null ? 99 : goalDist(yl, t), cur = String(pTogo()).toUpperCase() === "GOAL" ? max : (parseInt(pTogo(), 10) || 10);
+      const n = Math.min(max, Math.max(1, cur + d));
+      stage(pDown() || 1, yl != null && n >= max ? "GOAL" : String(n));
+    }
+  }
+  const ballLabel = yl => {
+    if (yl == null) return "—";
+    if (yl === 50) return "50";
+    return `${ballOnOf(yl)}<small>${esc(S[yl < 50 ? "away" : "home"].name)}</small>`;
+  };
+  function renderOC() {
+    SIDES.forEach(t => {
+      const T = S[t], C = cap(t), box = $("oc" + C);
+      box.style.setProperty("--fill", T.fill); box.style.setProperty("--txt", T.text);
+      $("oc" + C + "Name").textContent = T.name;
+      $("oc" + C + "Pts").textContent = T.score;
+      $("oc" + C + "Poss").classList.toggle("on", S.poss === t);
+      $("oc" + C + "TO").innerHTML = [0, 1, 2].map(i => `<button class="${i < T.to ? "" : "used"}" data-to="${t}" aria-label="${esc(T.name)} timeout ${i + 1}${i < T.to ? " (left)" : " (used)"}"></button>`).join("");
+    });
+    $("ocQtr").textContent = S.period < 4 ? "QTR " + (S.period + 1) : PERIODS[S.period];
+    $("ocDown").textContent = S.down || "—";
+    $("ocTogo").textContent = S.togo || "—";
+    $("ocBall").innerHTML = ballLabel(S.yl);
+    // editor
+    const open = edOpen || isPending();
+    $("ocEditor").hidden = !open;
+    if (open) {
+      $("edDown").textContent = pDown() || "—";
+      $("edTogo").textContent = String(pTogo() || "—").toUpperCase();
+      $("edBall").innerHTML = ballLabel(pYl());
+    }
+    // field
+    const f = $("field");
+    f.style.setProperty("--ezL", S.away.fill); f.style.setProperty("--ezR", S.home.fill);
+    $("ezLName").textContent = S.away.name; $("ezRName").textContent = S.home.name;
+    const yl = open ? pYl() : S.yl, togo = open ? pTogo() : S.togo, line = lineOf(yl, togo, S.poss);
+    f.classList.toggle("no-spot", yl == null);
+    if (yl != null) {
+      $("fBall").style.left = fieldX(yl); $("fLos").style.left = fieldX(yl); $("fBox").style.left = fieldX(yl);
+      $("fBall").className = "f-ball " + (S.poss === "away" ? "dir-r" : "dir-l");
+      $("fBall").style.setProperty("--arrow", S[S.poss].fill);
+      $("fBox").textContent = (open ? pDown() : S.down) || "";
+      $("fFd").hidden = line == null; if (line != null) $("fFd").style.left = fieldX(line);
+    }
+    const ghost = open && S.yl != null && S.yl !== yl;
+    $("fLosOld").hidden = !ghost; if (ghost) $("fLosOld").style.left = fieldX(S.yl);
+  }
+  // field markings
+  $("fLines").innerHTML = Array.from({ length: 21 }, (_, i) => {
+    const y = i * 5, x = fieldX(y), n = y <= 50 ? y : 100 - y;
+    return `<i class="${y % 100 === 0 ? "goal" : ""}" style="left:${x}"></i>` + (y % 10 === 0 && y > 0 && y < 100 ? `<b style="left:${x}">${n}</b>` : "");
+  }).join("") + Array.from({ length: 99 }, (_, i) => (i + 1) % 5 ? `<u style="left:${fieldX(i + 1)}"></u>` : "").join("");
+  // tap or drag on the field to spot the ball
+  let fieldDrag = false;
+  const ylFromEvent = e => { const r = $("field").getBoundingClientRect(); return ((e.clientX - r.left) / r.width) * 120 - 10; };
+  $("field").addEventListener("pointerdown", e => {
+    if (!pend) openEditor(spotMode === "fresh" ? $("edHint").textContent : "");
+    else if (!edOpen) { edOpen = true; }
+    fieldDrag = true; try { $("field").setPointerCapture(e.pointerId); } catch (err) {}
+    moveBall(ylFromEvent(e));
+  });
+  $("field").addEventListener("pointermove", e => { if (fieldDrag) moveBall(ylFromEvent(e)); });
+  addEventListener("pointerup", () => fieldDrag = false);
+  addEventListener("pointercancel", () => fieldDrag = false);
+
+  document.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => openEditor());
+  $("ocEditor").addEventListener("click", e => { const b = e.target.closest("[data-step]"); if (b) step(b.dataset.step, +b.dataset.d); });
+  $("edApply").onclick = applyDD;
+  $("edCancel").onclick = closeEditor;
+  $("hubNext").onclick = () => {
+    if (S.down >= 4 && !pend) { openModal("fourth"); return; }
+    pend = null; nextDown(); openEditor("Next play: tap where the ball is spotted, then Apply.");
+  };
+  $("ocStart").onclick = () => setClockRunning(!S.running);
+  $("ocUndo").onclick = undo;
+  $("ocHorn").onclick = () => horn(true);
+  $("ocAwayPoss").onclick = () => setPoss("away");
+  $("ocHomePoss").onclick = () => setPoss("home");
+  $("oc").addEventListener("click", e => {
+    const b = e.target.closest("[data-to]"); if (!b) return;
+    const t = b.dataset.to;
+    if (b.classList.contains("used")) { snap(); S[t].to = Math.min(3, S[t].to + 1); render(); } else useTO(t);
+  });
+  $("ocMenu").onclick = () => { const d = $("setup"); d.open = !d.open; if (d.open) d.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  $("setup").addEventListener("toggle", () => $("ocMenu").setAttribute("aria-expanded", $("setup").open));
+  $("ocClock").onclick = () => openModal("clock");
+  $("ocQtr").onclick = () => openModal("period");
+  function turnover(newPoss, hint) {
+    snap(); S.poss = newPoss; render();
+    spotMode = "fresh"; pend = null;
+    pend = { down: 1, togo: firstTogo(S.yl, newPoss), yl: S.yl };
+    openEditor(hint);
+  }
+  document.querySelectorAll("[data-hub]").forEach(b => b.onclick = () => {
+    const h = b.dataset.hub;
+    if (h === "punt") turnover(other(S.poss), `Punt: tap where ${S[other(S.poss)].name} takes over, then Apply.`);
+    else if (h === "poss") turnover(other(S.poss), `${S[other(S.poss)].name} ball: 1st & 10. Tap the field to move the spot, then Apply.`);
+    else openModal(h);
+  });
+
+  // ---- dialogs ----
+  let modalKind = "";
+  function closeModal() { $("modal").hidden = true; modalKind = ""; }
+  $("modal").addEventListener("click", e => { if (e.target === $("modal")) closeModal(); });
+  const teamStyle = t => `style="--fill:${S[t].fill};--txt:${S[t].text}"`;
+  function openModal(kind) {
+    modalKind = kind;
+    const c = $("modalCard"), nm = t => esc(S[t].name);
+    let h = "";
+    if (kind === "points") {
+      const btns = t => [["TD", 6], ["FG", 3], ["PAT", 1], ["2-PT", 2], ["Safety", 2], ["−1", -1]]
+        .map(([l, n]) => `<button data-pts="${t}" data-n="${n}">${l}${n > 0 ? " +" + n : ""}</button>`).join("");
+      h = `<h3>Points</h3><div class="m-grid">${SIDES.map(t => `<div class="m-team" ${teamStyle(t)}><h4>${nm(t)}</h4><div class="m-grid">${btns(t)}</div></div>`).join("")}</div>`;
+    } else if (kind === "penalty") {
+      const opts = [["OFFENSE", "Offense"], ["DEFENSE", "Defense"], ["away", S.away.name], ["home", S.home.name], ["", "No team"]];
+      h = `<h3>Penalty</h3>
+        <div class="row"><select id="mPen" aria-label="Penalty">${PENALTIES.map(p => `<option${p === S.flag.pen ? " selected" : ""}>${p}</option>`).join("")}</select>
+        <select id="mAgainst" aria-label="Penalty on">${opts.map(([v, l]) => `<option value="${v}"${v === S.flag.against ? " selected" : ""}>On: ${esc(l)}</option>`).join("")}</select></div>
+        <div class="row"><input type="text" id="mPlayer" maxlength="28" placeholder="Player (optional), e.g. DB 24" value="${esc(S.flag.player)}"></div>
+        <div class="row"><button class="b-flag b-big" id="mFlag">${S.flag.on ? "Pick up flag" : "Throw flag"}</button></div>
+        <p class="pr-note" style="text-align:center">After the flag, tap Next play or the field to mark off the yards.</p>`;
+    } else if (kind === "clock") {
+      const t = Math.ceil(remaining() / 1000);
+      h = `<h3>Game clock</h3>
+        <div class="row">${[-60, -10, -1, 1, 10, 60].map(n => `<button data-clk2="${n}">${n < 0 ? "−" : "+"}${Math.abs(n) >= 60 ? "1:00" : "0:" + String(Math.abs(n)).padStart(2, "0")}</button>`).join("")}</div>
+        <div class="row"><input type="number" id="mMin" min="0" max="99" value="${Math.floor(t / 60)}" aria-label="Minutes"><span class="pill">:</span>
+        <input type="number" id="mSec" min="0" max="59" value="${t % 60}" aria-label="Seconds"><button id="mSetClock">Set clock</button></div>`;
+    } else if (kind === "period") {
+      h = `<h3>Quarter</h3><div class="m-grid">${PERIODS.map((p, i) => `<button data-per="${i}"${i === S.period ? ' style="color:#111;background:#ffb52e"' : ""}>${p}</button>`).join("")}</div>`;
+    } else if (kind === "receive") {
+      h = `<h3>Which team is receiving?</h3><div class="m-grid">${SIDES.map(t => `<button class="m-pick" ${teamStyle(t)} data-recv="${t}">${nm(t)}</button>`).join("")}</div>`;
+    } else if (kind === "fourth") {
+      h = `<h3>After 4th down</h3><div class="m-grid">
+        <button id="mDowns">Turnover on downs</button><button id="mPunt">Punt</button>
+        <button id="mFirst">${nm(S.poss)} made it: 1st down</button><button id="mPen5">Penalty / replay 4th</button></div>`;
+    } else if (kind === "end") {
+      const p = S.period;
+      if (p === 1) h = `<h3>Halftime</h3><p class="pr-note" style="text-align:center">Show a halftime clock?</p>
+        <div class="row"><input type="number" id="mHalf" min="1" max="60" value="12" aria-label="Halftime minutes"><span class="pill">min</span><button id="mHalfGo" class="b-amber">Start halftime clock</button></div>
+        <div class="m-grid"><button id="mNext">Jump to 3rd quarter</button><button id="mStay">I need to make changes</button></div>`;
+      else if (p === 5) h = `<h3>Halftime is over</h3><div class="m-grid"><button id="mNext">Start 3rd quarter</button><button id="mStay">Not yet</button></div>`;
+      else if (p >= 3) h = `<h3>End of ${p === 3 ? "regulation" : "overtime"}</h3><div class="m-grid"><button id="mFinal" class="b-amber">Final</button><button id="mOT">Overtime</button><button id="mStay">I need to make changes</button></div>`;
+      else h = `<h3>End of ${["1st", "2nd", "3rd"][p]} quarter</h3><div class="m-grid"><button id="mNext">Go to ${["2nd", "3rd", "4th"][p]} quarter</button><button id="mStay">I need to make changes</button></div>`;
+    }
+    c.innerHTML = h + `<button class="m-close" id="mClose">Close</button>`;
+    $("modal").hidden = false;
+  }
+  function endOfPeriod() {
+    if (S.period === 6) return;
+    openModal("end");
+  }
+  $("modalCard").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const id = b.id;
+    if (id === "mClose" || id === "mStay") return closeModal();
+    if (b.dataset.pts) { score(b.dataset.pts, +b.dataset.n); return closeModal(); }
+    if (b.dataset.per) { setPeriod(+b.dataset.per); return closeModal(); }
+    if (b.dataset.clk2) { S.clockMs = Math.max(0, remaining() + (+b.dataset.clk2) * 1000); if (S.running) S.startedAt = Date.now(); render(); return; }
+    if (id === "mSetClock") {
+      snap(); const m = Math.max(0, +$("mMin").value || 0), sec = Math.min(59, Math.max(0, +$("mSec").value || 0));
+      S.running = false; S.clockMs = (m * 60 + sec) * 1000; render(); return closeModal();
+    }
+    if (id === "mFlag") {
+      S.flag.pen = $("mPen").value; S.flag.against = $("mAgainst").value; S.flag.player = $("mPlayer").value;
+      closeModal(); toggleFlag(); return;
+    }
+    if (b.dataset.recv) {
+      const t = b.dataset.recv; snap();
+      S.poss = t; S.yl = t === "away" ? 25 : 75; S.ballOn = "25"; S.down = 1; S.togo = "10"; render(); return closeModal();
+    }
+    if (id === "mDowns") { closeModal(); return turnover(other(S.poss), `Turnover on downs: ${S[other(S.poss)].name} ball. Check the spot, then Apply.`); }
+    if (id === "mPunt") { closeModal(); return turnover(other(S.poss), `Punt: tap where ${S[other(S.poss)].name} takes over, then Apply.`); }
+    if (id === "mFirst") { closeModal(); pend = null; stage(1, firstTogo(S.yl, S.poss)); return openEditor("1st down: tap the new spot, then Apply."); }
+    if (id === "mPen5") { closeModal(); pend = null; return openEditor("Replay 4th down: set the spot and distance, then Apply."); }
+    if (id === "mNext") { setPeriod(S.period === 5 ? 2 : S.period + 1); return closeModal(); }
+    if (id === "mHalfGo") {
+      snap(); const m = Math.max(1, +$("mHalf").value || 12);
+      S.period = 5; S.halfClock = true; S.clockMs = m * 60000; S.running = false; render(); setClockRunning(true); return closeModal();
+    }
+    if (id === "mFinal") { setPeriod(6); return closeModal(); }
+    if (id === "mOT") { setPeriod(4); return closeModal(); }
+  });
+  // the penalty dialog keeps the board in step as you pick
+  $("modalCard").addEventListener("change", e => {
+    if (modalKind !== "penalty") return;
+    if (e.target.id === "mPen") S.flag.pen = e.target.value;
+    if (e.target.id === "mAgainst") S.flag.against = e.target.value;
+    render();
+  });
+  $("modalCard").addEventListener("input", e => { if (modalKind === "penalty" && e.target.id === "mPlayer") { S.flag.player = e.target.value; render(); } });
 
   // ---- floating preview while the console is scrolled into view ----
   const slot = $("slot"), shell = $("shell");
@@ -883,16 +1496,17 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
   $("dockShow").onclick = () => { previewHidden = false; updateDock(); };
   document.addEventListener("fullscreenchange", updateDock);
 
-  // ---- view toggle & stadium picture/video ----
-  const VKEY = KEY + "-view", MKEY = KEY + "-media";
-  let view = "broadcast", media = null;
-  try { view = localStorage.getItem(VKEY) || "broadcast"; const m = localStorage.getItem(MKEY); if (m) media = { type: "image", src: m }; } catch (e) {}
-  function setView(v) {
-    view = v; try { localStorage.setItem(VKEY, v); } catch (e) {}
-    $("stage").classList.toggle("view-stadium", v === "stadium");
-    $("viewBroadcast").setAttribute("aria-pressed", v === "broadcast");
-    $("viewStadium").setAttribute("aria-pressed", v === "stadium");
-    if (v === "stadium" && media && media.type === "video") $("mediaVid").play().catch(() => {});
+  // ---- view toggle & stadium picture/video (picked on the Production page) ----
+  const VKEY = KEY + "-view", MKEY = KEY + "-media", LKEY = KEY + "-live";
+  let view = "broadcast", media = null, liveUrl = null, loadSeq = 0;
+  try { view = localStorage.getItem(VKEY) || "broadcast"; } catch (e) {}
+  function setView(v, fromProduction) {
+    view = v === "stadium" ? "stadium" : "broadcast";
+    if (!fromProduction) { try { localStorage.setItem(VKEY, view); } catch (e) {} }
+    $("stage").classList.toggle("view-stadium", view === "stadium");
+    $("viewBroadcast").setAttribute("aria-pressed", view === "broadcast");
+    $("viewStadium").setAttribute("aria-pressed", view === "stadium");
+    if (view === "stadium" && media && media.type === "video") $("mediaVid").play().catch(() => {});
   }
   function renderMedia() {
     const img = $("mediaImg"), vid = $("mediaVid");
@@ -901,36 +1515,37 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
     vid.hidden = !(media && media.type === "video");
     if (media && media.type === "image") img.src = media.src; else img.removeAttribute("src");
     if (media && media.type === "video") { vid.src = media.src; vid.play().catch(() => {}); } else { vid.removeAttribute("src"); vid.load(); }
-    $("mediaClear").hidden = !media;
-    $("mediaClear").textContent = media && media.type === "video" ? "Remove video" : "Remove picture";
   }
-  function dropMedia() {
-    if (media && media.type === "video") URL.revokeObjectURL(media.src);
-    media = null; try { localStorage.removeItem(MKEY); } catch (e) {}
+  async function loadLive() {
+    const seq = ++loadSeq;
+    let id = "", item = null;
+    try { id = localStorage.getItem(LKEY) || ""; } catch (e) {}
+    if (id) { try { item = await MediaDB.get(id); } catch (e) {} }
+    if (seq !== loadSeq) return;   // a newer pick arrived while this one loaded
+    if (media && media.id === (item && item.id)) return;
+    if (liveUrl) URL.revokeObjectURL(liveUrl);
+    liveUrl = item ? URL.createObjectURL(item.blob) : null;
+    media = item ? { id: item.id, type: item.type, src: liveUrl } : null;
+    renderMedia();
   }
-  $("mediaIn").addEventListener("change", e => {
-    const f = e.target.files[0]; e.target.value = "";
-    if (!f) return;
-    if (f.type.startsWith("video/")) {
-      dropMedia(); media = { type: "video", src: URL.createObjectURL(f) };   // videos stay in memory only (too big to save)
-      renderMedia(); setView("stadium"); return;
+  // a picture saved by the older version moves into the library once
+  (async () => {
+    let old = null; try { old = localStorage.getItem(MKEY); } catch (e) {}
+    if (old) {
+      try {
+        const blob = await (await fetch(old)).blob(), id = newId();
+        await MediaDB.put({ id, type: "image", name: "Stadium picture", blob, added: Date.now() });
+        localStorage.setItem(LKEY, id); localStorage.removeItem(MKEY);
+      } catch (e) {}
     }
-    const r = new FileReader();
-    r.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        const k = Math.min(1, 1600 / img.width);
-        const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-        dropMedia(); media = { type: "image", src: c.toDataURL("image/jpeg", .85) };
-        try { localStorage.setItem(MKEY, media.src); } catch (err) {}
-        renderMedia(); setView("stadium");
-      };
-      img.src = r.result;
-    };
-    r.readAsDataURL(f);
+    loadLive();
+  })();
+  // the Production page (another tab) changes these; follow along
+  addEventListener("storage", e => {
+    if (e.key === LKEY) loadLive();
+    else if (e.key === VKEY) setView(e.newValue || "broadcast", true);
   });
-  $("mediaClear").onclick = () => { dropMedia(); renderMedia(); };
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && view === "stadium" && media && media.type === "video") $("mediaVid").play().catch(() => {}); });
   $("viewBroadcast").onclick = () => setView("broadcast");
   $("viewStadium").onclick = () => setView("stadium");
   renderMedia();
